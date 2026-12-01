@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: bazaar-marketplace
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bazaar-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false
+
+databases:
+  - name: bazaar-db
+    plan: basic-256mb
